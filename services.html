@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Clinic's comprehensive medical services — Family Medicine, Cardiology, Dermatology, Paediatrics, Orthopaedics, and Mental Wellness." />
+  <title>Services | Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a><a href="about.html" class="nav-link">About</a><a href="services.html" class="nav-link active">Services</a><a href="doctors.html" class="nav-link">Doctors</a><a href="testimonials.html" class="nav-link">Reviews</a><a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="services.html" class="mobile-link">Services</a><a href="doctors.html" class="mobile-link">Doctors</a><a href="testimonials.html" class="mobile-link">Reviews</a><a href="contact.html" class="mobile-link">Contact</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:16px">Book Appointment</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" style="--page-hero-color:#1a6b5a">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Services</span></nav>
+        <h1>Our Medical Services</h1>
+        <p>From preventive care to specialized treatment — everything your family needs under one trusted roof.</p>
+      </div>
+    </section>
+
+    <!-- SERVICE FILTER TABS -->
+    <section class="services-filter-bar sticky-filter">
+      <div class="container filter-inner">
+        <a href="#family" class="filter-tab active" data-target="family">Family Medicine</a>
+        <a href="#cardiology" class="filter-tab" data-target="cardiology">Cardiology</a>
+        <a href="#dermatology" class="filter-tab" data-target="dermatology">Dermatology</a>
+        <a href="#paediatrics" class="filter-tab" data-target="paediatrics">Paediatrics</a>
+        <a href="#orthopaedics" class="filter-tab" data-target="orthopaedics">Orthopaedics</a>
+        <a href="#mental" class="filter-tab" data-target="mental">Mental Wellness</a>
+      </div>
+    </section>
+
+    <!-- FAMILY MEDICINE -->
+    <section class="service-detail section" id="family">
+      <div class="container service-detail-inner">
+        <div class="service-detail-text reveal">
+          <div class="service-detail-icon" style="--icon-color:#1a6b5a">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="section-tag">Primary Care</span>
+          <h2 class="section-title">Family Medicine</h2>
+          <p class="section-subtitle" style="text-align:left">Comprehensive, continuous care for every member of your family — from the very first check-up to senior health management. Our family medicine physicians build lasting relationships with patients across all ages and stages of life.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>Annual wellness examinations</li><li>Chronic disease management (diabetes, hypertension)</li><li>Preventive health screenings</li><li>Vaccination &amp; immunisation programs</li></ul>
+              <ul class="service-list"><li>Acute illness diagnosis &amp; treatment</li><li>Medication management</li><li>Referral coordination</li><li>Health coaching &amp; lifestyle guidance</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>⏱</span>
+            <div><strong>Same-day appointments available</strong><p>For urgent care needs, we always keep slots open for existing patients. Call us by 9 AM for same-day access.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book a Family Medicine Appointment</a>
+        </div>
+        <div class="service-detail-sidebar reveal reveal-delay-2">
+          <div class="sidebar-card">
+            <h4>Lead Specialist</h4>
+            <div class="sidebar-doctor"><img src="images/doctor-1.png" alt="Dr. Mitchell" /><div><strong>Dr. Sarah Mitchell</strong><span>Chief of Family Medicine</span></div></div>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">View Profile</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>⏰</span> Mon–Sat, 8 AM – 6 PM</li>
+              <li><span>🕐</span> Avg. wait: under 15 mins</li>
+              <li><span>💳</span> Most insurance accepted</li>
+              <li><span>🌐</span> Telehealth available</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDIOLOGY -->
+    <section class="service-detail section alt-bg" id="cardiology">
+      <div class="container service-detail-inner reverse">
+        <div class="service-detail-sidebar reveal">
+          <div class="sidebar-card">
+            <h4>Lead Specialist</h4>
+            <div class="sidebar-doctor"><img src="images/doctor-2.png" alt="Dr. Chen" /><div><strong>Dr. David Chen</strong><span>Senior Cardiologist</span></div></div>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">View Profile</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>⏰</span> Mon–Fri, 8 AM – 5 PM</li>
+              <li><span>🔬</span> Advanced cardiac lab on-site</li>
+              <li><span>💳</span> Most insurance accepted</li>
+              <li><span>📋</span> Referrals welcome</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-detail-text reveal reveal-delay-1">
+          <div class="service-detail-icon" style="--icon-color:#b5481a">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="section-tag">Heart Health</span>
+          <h2 class="section-title">Cardiology</h2>
+          <p class="section-subtitle" style="text-align:left">Advanced cardiovascular diagnostics and personalized treatment plans to protect and strengthen your heart. Our cardiologists combine cutting-edge technology with a deeply human understanding of each patient's journey.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>ECG &amp; echocardiography</li><li>Stress testing</li><li>Holter monitoring</li><li>Hypertension management</li></ul>
+              <ul class="service-list"><li>Cardiac risk assessment</li><li>Heart failure management</li><li>Cardiac rehabilitation programs</li><li>Preventive cardiology</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>❤️</span>
+            <div><strong>State-of-the-art cardiac lab</strong><p>Our on-site cardiac imaging suite provides same-visit results for most diagnostic tests — no waiting days for answers.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book a Cardiology Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DERMATOLOGY -->
+    <section class="service-detail section" id="dermatology">
+      <div class="container service-detail-inner">
+        <div class="service-detail-text reveal">
+          <div class="service-detail-icon" style="--icon-color:#6b4fbb">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <span class="section-tag">Skin Health</span>
+          <h2 class="section-title">Dermatology</h2>
+          <p class="section-subtitle" style="text-align:left">Expert medical and cosmetic dermatology for patients of all ages and skin types. Dr. Vance and her team combine clinical precision with an artistic eye to help your skin look and feel its best.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>Skin cancer screening &amp; biopsy</li><li>Acne treatment programs</li><li>Eczema &amp; psoriasis management</li><li>Mole mapping &amp; surveillance</li></ul>
+              <ul class="service-list"><li>Cosmetic injectables (Botox, fillers)</li><li>Laser treatments</li><li>Chemical peels</li><li>Rosacea management</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>🔬</span>
+            <div><strong>On-site dermoscopy &amp; skin analysis</strong><p>Advanced digital skin mapping technology allows early detection of potential issues before they become serious.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book a Dermatology Appointment</a>
+        </div>
+        <div class="service-detail-sidebar reveal reveal-delay-2">
+          <div class="sidebar-card">
+            <h4>Lead Specialist</h4>
+            <div class="sidebar-doctor"><img src="images/doctor-3.png" alt="Dr. Vance" /><div><strong>Dr. Elena Vance</strong><span>Dermatology Specialist</span></div></div>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">View Profile</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>⏰</span> Mon–Sat, 9 AM – 6 PM</li>
+              <li><span>✨</span> Medical &amp; cosmetic services</li>
+              <li><span>💳</span> Most insurance accepted</li>
+              <li><span>📅</span> New patients welcome</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAEDIATRICS -->
+    <section class="service-detail section alt-bg" id="paediatrics">
+      <div class="container service-detail-inner reverse">
+        <div class="service-detail-sidebar reveal">
+          <div class="sidebar-card">
+            <h4>Our Paediatric Team</h4>
+            <p style="font-size:0.875rem;color:var(--clr-text-muted);margin-top:0.5rem">Our paediatric team includes three board-certified specialists, each trained in child development, adolescent medicine, and paediatric subspecialties.</p>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">Meet the Team</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>👶</span> Newborn to age 18</li>
+              <li><span>⏰</span> Mon–Sat, 8 AM – 5 PM</li>
+              <li><span>🏥</span> Child-friendly environment</li>
+              <li><span>💳</span> All major plans accepted</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-detail-text reveal reveal-delay-1">
+          <div class="service-detail-icon" style="--icon-color:#1a5ab5">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          </div>
+          <span class="section-tag">Child Health</span>
+          <h2 class="section-title">Paediatrics</h2>
+          <p class="section-subtitle" style="text-align:left">Gentle, expert care tailored to children of all ages. Our child-friendly clinic environment puts kids at ease, while our paediatricians give parents the clarity and confidence they need to raise thriving families.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>Newborn wellness visits</li><li>Well-child check-ups &amp; milestones</li><li>Growth &amp; developmental tracking</li><li>Childhood immunisations</li></ul>
+              <ul class="service-list"><li>School &amp; sports physicals</li><li>Acute illness management</li><li>Allergy testing</li><li>Adolescent health care</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>🌟</span>
+            <div><strong>Child-first environment</strong><p>Every detail of our paediatric wing is designed to comfort children — from play areas in the waiting room to gentle, friendly examination rooms.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book a Paediatric Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORTHOPAEDICS -->
+    <section class="service-detail section" id="orthopaedics">
+      <div class="container service-detail-inner">
+        <div class="service-detail-text reveal">
+          <div class="service-detail-icon" style="--icon-color:#b5891a">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="section-tag">Bone & Joint</span>
+          <h2 class="section-title">Orthopaedics</h2>
+          <p class="section-subtitle" style="text-align:left">Comprehensive musculoskeletal care from our expert orthopaedic surgeons and physiotherapists. Whether you're recovering from an injury, managing arthritis, or seeking surgical guidance, we help you move freely again.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>Joint pain evaluation &amp; treatment</li><li>Sports injury management</li><li>Fracture care</li><li>Arthritis management</li></ul>
+              <ul class="service-list"><li>Minimally invasive surgery</li><li>Post-surgical rehabilitation</li><li>Physiotherapy programs</li><li>Spine &amp; back care</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>🏃</span>
+            <div><strong>Sports medicine partnership</strong><p>We partner with certified sports medicine coaches to design return-to-sport programs tailored to each athlete's body and goals.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book an Orthopaedic Appointment</a>
+        </div>
+        <div class="service-detail-sidebar reveal reveal-delay-2">
+          <div class="sidebar-card">
+            <h4>Our Orthopaedic Team</h4>
+            <p style="font-size:0.875rem;color:var(--clr-text-muted);margin-top:0.5rem">Our orthopaedic team comprises fellowship-trained surgeons and certified physiotherapists with expertise across all major joints and the spine.</p>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">Meet the Team</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>⏰</span> Mon–Fri, 8 AM – 6 PM</li>
+              <li><span>🏥</span> On-site imaging (X-ray, MRI)</li>
+              <li><span>💳</span> Most insurance accepted</li>
+              <li><span>🔗</span> Referrals &amp; self-referrals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENTAL WELLNESS -->
+    <section class="service-detail section alt-bg" id="mental">
+      <div class="container service-detail-inner reverse">
+        <div class="service-detail-sidebar reveal">
+          <div class="sidebar-card">
+            <h4>Our Wellness Team</h4>
+            <p style="font-size:0.875rem;color:var(--clr-text-muted);margin-top:0.5rem">Our mental wellness practitioners include licensed psychologists, licensed clinical social workers, and psychiatrists — all committed to a stigma-free, affirming environment.</p>
+            <a href="doctors.html" class="btn btn-outline btn-sm" style="width:100%;margin-top:1rem;justify-content:center">Meet the Team</a>
+          </div>
+          <div class="sidebar-card">
+            <h4>Quick Facts</h4>
+            <ul class="sidebar-facts">
+              <li><span>🔒</span> 100% confidential</li>
+              <li><span>⏰</span> Mon–Sat, 8 AM – 8 PM</li>
+              <li><span>📱</span> Telehealth available</li>
+              <li><span>💳</span> Most insurance accepted</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-detail-text reveal reveal-delay-1">
+          <div class="service-detail-icon" style="--icon-color:#1a7ab5">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <span class="section-tag">Mind & Wellbeing</span>
+          <h2 class="section-title">Mental Wellness</h2>
+          <p class="section-subtitle" style="text-align:left">Compassionate, evidence-based mental health support in a safe, stigma-free environment. Our team believes that mental health is health — and that healing begins with being truly heard.</p>
+          <div class="service-what-we-do">
+            <h3>What We Offer</h3>
+            <div class="service-list-grid">
+              <ul class="service-list"><li>Individual talk therapy</li><li>Cognitive Behavioural Therapy (CBT)</li><li>Anxiety &amp; depression treatment</li><li>Grief counselling</li></ul>
+              <ul class="service-list"><li>Stress management programs</li><li>Couples &amp; family therapy</li><li>Psychiatric evaluation &amp; medication</li><li>Mindfulness-based therapy</li></ul>
+            </div>
+          </div>
+          <div class="service-highlight-box">
+            <span>🤝</span>
+            <div><strong>Your privacy is guaranteed</strong><p>All mental wellness sessions are completely confidential. We adhere strictly to HIPAA standards and will never share your information without your explicit consent.</p></div>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Book a Mental Wellness Appointment</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner section">
+      <div class="container cta-banner-inner reveal">
+        <div class="cta-banner-text"><h2>Not Sure Which Service You Need?</h2><p>Our team is happy to guide you to the right specialist. Give us a call or book a general consultation.</p></div>
+        <div class="cta-banner-actions"><a href="booking.html" class="btn btn-white btn-lg">Book a Consultation</a><a href="contact.html" class="btn btn-outline-white btn-lg">Call Us</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a><p>Compassionate, expert healthcare since 2009.</p><div class="footer-social"><a href="#" aria-label="Facebook" class="social-link">f</a><a href="#" aria-label="Instagram" class="social-link">in</a><a href="#" aria-label="LinkedIn" class="social-link">li</a></div></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="doctors.html">Our Doctors</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Services</h4><a href="#family">Family Medicine</a><a href="#cardiology">Cardiology</a><a href="#dermatology">Dermatology</a><a href="#paediatrics">Paediatrics</a><a href="#orthopaedics">Orthopaedics</a><a href="#mental">Mental Wellness</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Notice</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Clinic. All rights reserved. This is a demo website.</p></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <script src="script.js"></script>
+</body>
+</html>

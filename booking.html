@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book an appointment at the Clinic — choose your specialist, preferred date, and time. Online confirmation within 2 hours." />
+  <title>Book an Appointment | Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Booking Page Specific ── */
+    .booking-hero-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-4);
+      margin-bottom: var(--space-10);
+    }
+    .bhs-card {
+      background: #fff;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .bhs-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--clr-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--clr-primary);
+      flex-shrink: 0;
+    }
+    .bhs-card strong { display: block; font-size: var(--text-sm); font-weight: 700; color: var(--clr-text); }
+    .bhs-card span { font-size: var(--text-xs); color: var(--clr-text-muted); }
+
+    /* Wizard card */
+    .wizard-card {
+      background: #fff;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+    .wizard-top {
+      background: linear-gradient(135deg, var(--clr-primary) 0%, #0f4d3d 100%);
+      padding: var(--space-8) var(--space-10);
+    }
+    .wizard-top h2 {
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: var(--space-1);
+    }
+    .wizard-top p { font-size: var(--text-sm); color: rgba(255,255,255,0.75); }
+
+    /* Steps indicator */
+    .wizard-steps {
+      display: flex;
+      align-items: center;
+      padding: var(--space-6) var(--space-10);
+      background: var(--clr-bg-soft);
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .ws-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-shrink: 0;
+    }
+    .ws-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--clr-border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--clr-subtext);
+      transition: all var(--dur-base);
+    }
+    .ws-label { font-size: var(--text-sm); font-weight: 600; color: var(--clr-subtext); }
+    .ws-step.active .ws-num { background: var(--clr-primary); border-color: var(--clr-primary); color: #fff; }
+    .ws-step.active .ws-label { color: var(--clr-primary); }
+    .ws-step.done .ws-num { background: var(--clr-primary-light); border-color: var(--clr-primary); color: var(--clr-primary); }
+    .ws-step.done .ws-label { color: var(--clr-text-muted); }
+    .ws-line { flex: 1; height: 2px; background: var(--clr-border); margin-inline: var(--space-4); transition: background var(--dur-base); }
+    .ws-line.done { background: var(--clr-primary); }
+
+    /* Wizard body */
+    .wizard-body { padding: var(--space-8) var(--space-10); }
+
+    /* Two-col layout inside wizard */
+    .wizard-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .wizard-cols-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .wiz-section-title {
+      font-size: var(--text-base);
+      font-weight: 700;
+      color: var(--clr-text);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--clr-border);
+    }
+    .wiz-form-page { display: none; }
+    .wiz-form-page.active { display: block; }
+
+    .wiz-actions {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: flex-end;
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--clr-border);
+    }
+
+    /* Visit type toggle */
+    .visit-toggle { display: flex; gap: var(--space-3); }
+    .vt-opt {
+      flex: 1;
+      padding: var(--space-4) var(--space-5);
+      border: 2px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--dur-fast);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--clr-text-muted);
+    }
+    .vt-opt:hover { border-color: var(--clr-primary); }
+    .vt-opt.selected { border-color: var(--clr-primary); background: var(--clr-primary-light); color: var(--clr-primary); }
+    .vt-opt input { display: none; }
+    .vt-emoji { display: block; font-size: 1.5rem; margin-bottom: var(--space-2); }
+
+    /* Review grid */
+    .review-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: var(--space-4);
+      background: var(--clr-bg-soft);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      border: 1px solid var(--clr-border);
+    }
+    .rs-item label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clr-subtext);
+      margin-bottom: var(--space-1);
+    }
+    .rs-item span {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--clr-text);
+    }
+
+    /* Success */
+    .wiz-success {
+      text-align: center;
+      padding: var(--space-16) var(--space-8);
+      animation: fadeSlideUp var(--dur-slow) var(--ease-out) both;
+    }
+    .wiz-success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--clr-primary-light);
+      color: var(--clr-primary);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-6);
+    }
+    .wiz-success h3 { font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-3); }
+    .wiz-success p { color: var(--clr-text-muted); max-width: 420px; margin: 0 auto var(--space-8); line-height: 1.7; }
+
+    /* Side info strip (bottom) */
+    .booking-info-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-10);
+    }
+    .bis-card {
+      background: #fff;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+    .bis-card h4 { font-size: var(--text-base); font-weight: 700; margin-bottom: var(--space-4); }
+    .bis-hours { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .bis-hours td { padding: var(--space-2) 0; color: var(--clr-text-muted); }
+    .bis-hours td:first-child { font-weight: 600; color: var(--clr-text); }
+    .bis-hours td:last-child { text-align: right; }
+    .bis-assure { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+    .bis-assure li { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--clr-text-muted); }
+    .ins-wrap { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+
+    @media (max-width: 768px) {
+      .wizard-top, .wizard-body, .wizard-steps { padding-inline: var(--space-5); }
+      .wizard-cols, .wizard-cols-3 { grid-template-columns: 1fr; }
+      .booking-hero-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .booking-hero-strip { grid-template-columns: 1fr; }
+      .review-summary { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a><a href="about.html" class="nav-link">About</a><a href="services.html" class="nav-link">Services</a><a href="doctors.html" class="nav-link">Doctors</a><a href="testimonials.html" class="nav-link">Reviews</a><a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary nav-cta" style="opacity:0.5;pointer-events:none">Book Appointment</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="services.html" class="mobile-link">Services</a><a href="doctors.html" class="mobile-link">Doctors</a><a href="testimonials.html" class="mobile-link">Reviews</a><a href="contact.html" class="mobile-link">Contact</a>
+    <a href="contact.html" class="btn btn-primary" style="margin-top:16px">Contact Us</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero page-hero-sm" style="--page-hero-color:#1a6b5a">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Book Appointment</span></nav>
+        <h1>Schedule Your Visit</h1>
+        <p>Fill in the form below and we'll confirm your appointment within 2 hours.</p>
+      </div>
+    </section>
+
+    <!-- MAIN BOOKING SECTION -->
+    <section class="section" style="background:linear-gradient(135deg,#f0f9f6 0%,#e8f4f0 100%);padding-top:var(--space-12)">
+      <div class="container">
+
+        <!-- TOP ASSURANCE STRIP -->
+        <div class="booking-hero-strip">
+          <div class="bhs-card">
+            <div class="bhs-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div><strong>Instant Confirmation</strong><span>Receive email confirmation right away</span></div>
+          </div>
+          <div class="bhs-card">
+            <div class="bhs-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.16h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l1.27-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><strong>Phone Option</strong><span>Call us at (555) 001-2345</span></div>
+          </div>
+          <div class="bhs-card">
+            <div class="bhs-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div><strong>Free Cancellation</strong><span>Free up to 24 hours before</span></div>
+          </div>
+          <div class="bhs-card">
+            <div class="bhs-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div><strong>Telehealth Available</strong><span>Video appointments from home</span></div>
+          </div>
+        </div>
+
+        <!-- WIZARD CARD -->
+        <div class="wizard-card" id="wizard-card">
+
+          <!-- WIZARD HEADER -->
+          <div class="wizard-top">
+            <h2>Appointment Details</h2>
+            <p>Complete the 3 steps below. Fields marked <strong style="color:#7de8c6">*</strong> are required.</p>
+          </div>
+
+          <!-- STEP INDICATORS -->
+          <div class="wizard-steps" id="wizard-steps">
+            <div class="ws-step active" id="ws-1"><div class="ws-num">1</div><span class="ws-label">Your Info</span></div>
+            <div class="ws-line" id="ws-line-1"></div>
+            <div class="ws-step" id="ws-2"><div class="ws-num">2</div><span class="ws-label">Appointment</span></div>
+            <div class="ws-line" id="ws-line-2"></div>
+            <div class="ws-step" id="ws-3"><div class="ws-num">3</div><span class="ws-label">Review &amp; Confirm</span></div>
+          </div>
+
+          <!-- FORM -->
+          <form id="booking-form" novalidate>
+            <div class="wizard-body">
+
+              <!-- STEP 1 -->
+              <div class="wiz-form-page active" id="b-step-1">
+                <p class="wiz-section-title">Personal Information</p>
+                <div class="wizard-cols">
+                  <div class="form-group">
+                    <label for="b-name">Full Name *</label>
+                    <input type="text" id="b-name" placeholder="e.g. Jane Smith" required autocomplete="name" />
+                  </div>
+                  <div class="form-group">
+                    <label for="b-email">Email Address *</label>
+                    <input type="email" id="b-email" placeholder="jane@example.com" required autocomplete="email" />
+                  </div>
+                  <div class="form-group">
+                    <label for="b-phone">Phone Number *</label>
+                    <input type="tel" id="b-phone" placeholder="+1 (555) 000-0000" required autocomplete="tel" />
+                  </div>
+                  <div class="form-group">
+                    <label for="b-dob">Date of Birth</label>
+                    <input type="date" id="b-dob" autocomplete="bday" />
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:var(--space-4)">
+                  <label for="b-patient-type">Are you a new or returning patient? *</label>
+                  <select id="b-patient-type" required>
+                    <option value="" disabled selected>Select…</option>
+                    <option value="new">New Patient — First time at Clinic</option>
+                    <option value="returning">Returning Patient — I've been here before</option>
+                  </select>
+                </div>
+                <div class="wiz-actions">
+                  <button type="button" class="btn btn-primary" id="b-next-1">Next: Appointment Details →</button>
+                </div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="wiz-form-page" id="b-step-2">
+                <p class="wiz-section-title">Appointment Preferences</p>
+                <div class="wizard-cols">
+                  <div class="form-group">
+                    <label for="b-service">Service / Specialty *</label>
+                    <select id="b-service" required>
+                      <option value="" disabled selected>Select a service</option>
+                      <option value="family">Family Medicine</option>
+                      <option value="cardiology">Cardiology</option>
+                      <option value="dermatology">Dermatology</option>
+                      <option value="paediatrics">Paediatrics</option>
+                      <option value="orthopaedics">Orthopaedics</option>
+                      <option value="mental">Mental Wellness</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="b-doctor">Preferred Doctor</label>
+                    <select id="b-doctor">
+                      <option value="">No preference</option>
+                      <option value="Dr. Sarah Mitchell">Dr. Sarah Mitchell — Family Medicine</option>
+                      <option value="Dr. David Chen">Dr. David Chen — Cardiology</option>
+                      <option value="Dr. Elena Vance">Dr. Elena Vance — Dermatology</option>
+                      <option value="Dr. James Okafor">Dr. James Okafor — Paediatrics</option>
+                      <option value="Dr. Priya Sharma">Dr. Priya Sharma — Orthopaedics</option>
+                      <option value="Dr. Michael Torres">Dr. Michael Torres — Mental Wellness</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="b-date">Preferred Date *</label>
+                    <input type="date" id="b-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="b-time">Preferred Time *</label>
+                    <select id="b-time" required>
+                      <option value="" disabled selected>Select a time</option>
+                      <option>9:00 AM</option>
+                      <option>10:00 AM</option>
+                      <option>11:00 AM</option>
+                      <option>2:00 PM</option>
+                      <option>3:00 PM</option>
+                      <option>4:00 PM</option>
+                      <option>5:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:var(--space-5)">
+                  <label>Visit Type</label>
+                  <div class="visit-toggle" style="margin-top:var(--space-2)">
+                    <label class="vt-opt selected" id="vt-in-person">
+                      <input type="radio" name="b-visit" value="In-Person" checked />
+                      <span class="vt-emoji">🏥</span>In-Person
+                    </label>
+                    <label class="vt-opt" id="vt-telehealth">
+                      <input type="radio" name="b-visit" value="Telehealth" />
+                      <span class="vt-emoji">💻</span>Telehealth
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:var(--space-5)">
+                  <label for="b-notes">Notes / Symptoms (optional)</label>
+                  <textarea id="b-notes" rows="3" placeholder="Briefly describe your symptoms or reason for visit…"></textarea>
+                </div>
+                <div class="wiz-actions">
+                  <button type="button" class="btn btn-outline" id="b-back-2">← Back</button>
+                  <button type="button" class="btn btn-primary" id="b-next-2">Review Booking →</button>
+                </div>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="wiz-form-page" id="b-step-3">
+                <p class="wiz-section-title">Review Your Appointment</p>
+                <div class="review-summary" id="b-review-summary"></div>
+
+                <div class="form-group" style="margin-top:var(--space-6)">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="b-consent" />
+                    <span>I agree to the <a href="#" style="color:var(--clr-primary)">Terms of Service</a> and understand the <a href="#" style="color:var(--clr-primary)">cancellation policy</a>.</span>
+                  </label>
+                </div>
+                <div class="wiz-actions">
+                  <button type="button" class="btn btn-outline" id="b-back-3">← Edit Details</button>
+                  <button type="submit" class="btn btn-primary" id="b-submit" style="min-width:200px">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px"><polyline points="20 6 9 17 4 12"/></svg>
+                    Confirm Appointment
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </form>
+
+          <!-- SUCCESS -->
+          <div class="wiz-success" id="wiz-success" hidden>
+            <div class="wiz-success-icon">✓</div>
+            <h3>Appointment Requested!</h3>
+            <p>Thank you! We'll send a confirmation to your email within 2 hours. We look forward to seeing you at the Clinic.</p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+              <a href="index.html" class="btn btn-outline">Return Home</a>
+              <button class="btn btn-primary" id="b-book-another">Book Another Appointment</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BOTTOM INFO STRIP -->
+        <div class="booking-info-strip">
+          <div class="bis-card">
+            <h4>Hours of Operation</h4>
+            <table class="bis-hours">
+              <tr><td>Monday – Friday</td><td>8:00 AM – 7:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:00 AM – 4:00 PM</td></tr>
+              <tr><td style="color:var(--clr-subtext)">Sunday</td><td style="color:var(--clr-subtext)">Emergency only</td></tr>
+            </table>
+          </div>
+          <div class="bis-card">
+            <h4>Why Book Online?</h4>
+            <ul class="bis-assure">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6b5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Instant email confirmation</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6b5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SMS &amp; email reminders before your visit</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6b5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Same-day slots available</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6b5a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free cancellation up to 24 hours prior</li>
+            </ul>
+          </div>
+          <div class="bis-card">
+            <h4>Insurance Accepted</h4>
+            <p style="font-size:var(--text-sm);color:var(--clr-text-muted);margin-bottom:var(--space-3)">We accept major insurance plans:</p>
+            <div class="ins-wrap">
+              <span class="ins-badge">BlueCross</span><span class="ins-badge">Aetna</span><span class="ins-badge">Cigna</span><span class="ins-badge">UnitedHealth</span><span class="ins-badge">Medicare</span><span class="ins-badge">Medicaid</span><span class="ins-badge">+ More</span>
+            </div>
+          </div>
+          <div class="bis-card" style="background:var(--clr-primary);border-color:var(--clr-primary-dark)">
+            <h4 style="color:#fff">Prefer to Call?</h4>
+            <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.75);margin-bottom:var(--space-4)">Our care coordinators are available Mon–Sat during clinic hours.</p>
+            <a href="tel:+15550012345" class="btn btn-white" style="width:100%;justify-content:center">(555) 001-2345</a>
+            <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.55);margin-top:var(--space-3);text-align:center">Life-threatening emergency? Call 911.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a><p>Compassionate, expert healthcare since 2009.</p><div class="footer-social"><a href="#" aria-label="Facebook" class="social-link">f</a><a href="#" aria-label="Instagram" class="social-link">in</a><a href="#" aria-label="LinkedIn" class="social-link">li</a></div></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="doctors.html">Our Doctors</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Services</h4><a href="services.html#family">Family Medicine</a><a href="services.html#cardiology">Cardiology</a><a href="services.html#dermatology">Dermatology</a><a href="services.html#paediatrics">Paediatrics</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Notice</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Clinic. All rights reserved. This is a demo website.</p></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+  <script src="script.js"></script>
+  <script>
+  /* Booking wizard — self-contained */
+  (function() {
+    const form = document.getElementById('booking-form');
+    const steps = [
+      document.getElementById('b-step-1'),
+      document.getElementById('b-step-2'),
+      document.getElementById('b-step-3'),
+    ];
+    const wsSteps = [
+      document.getElementById('ws-1'),
+      document.getElementById('ws-2'),
+      document.getElementById('ws-3'),
+    ];
+    const wsLines = [
+      document.getElementById('ws-line-1'),
+      document.getElementById('ws-line-2'),
+    ];
+    const successEl = document.getElementById('wiz-success');
+    let cur = 0;
+
+    function goTo(n) {
+      steps[cur].classList.remove('active');
+      wsSteps[cur].classList.remove('active');
+      if (n > cur) wsSteps[cur].classList.add('done');
+      if (n < cur) wsSteps[cur].classList.remove('done');
+      wsLines.forEach((l, i) => l.classList.toggle('done', i < n));
+      cur = n;
+      steps[cur].classList.add('active');
+      wsSteps[cur].classList.add('active');
+      document.getElementById('wizard-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function validate1() {
+      const name = document.getElementById('b-name');
+      const email = document.getElementById('b-email');
+      const phone = document.getElementById('b-phone');
+      const type = document.getElementById('b-patient-type');
+      let ok = true;
+      [name, email, phone, type].forEach(el => {
+        const empty = !el.value.trim();
+        const badEmail = el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+        el.classList.toggle('error', empty || badEmail);
+        if (empty || badEmail) ok = false;
+      });
+      return ok;
+    }
+
+    function validate2() {
+      const service = document.getElementById('b-service');
+      const date = document.getElementById('b-date');
+      const time = document.getElementById('b-time');
+      let ok = true;
+      [service, date, time].forEach(el => {
+        el.classList.toggle('error', !el.value);
+        if (!el.value) ok = false;
+      });
+      return ok;
+    }
+
+    function populateReview() {
+      const visitVal = document.querySelector('input[name="b-visit"]:checked')?.value || '—';
+      const fields = [
+        ['Full Name', document.getElementById('b-name').value],
+        ['Email', document.getElementById('b-email').value],
+        ['Phone', document.getElementById('b-phone').value],
+        ['Patient Type', document.getElementById('b-patient-type').selectedOptions[0]?.text || '—'],
+        ['Service', document.getElementById('b-service').selectedOptions[0]?.text || '—'],
+        ['Doctor', document.getElementById('b-doctor').value || 'No preference'],
+        ['Date', document.getElementById('b-date').value || '—'],
+        ['Time', document.getElementById('b-time').value || '—'],
+        ['Visit Type', visitVal],
+      ];
+      document.getElementById('b-review-summary').innerHTML = fields.map(([l, v]) =>
+        `<div class="rs-item"><label>${l}</label><span>${v || '—'}</span></div>`
+      ).join('');
+    }
+
+    document.getElementById('b-next-1').addEventListener('click', () => {
+      if (validate1()) goTo(1);
+    });
+    document.getElementById('b-back-2').addEventListener('click', () => goTo(0));
+    document.getElementById('b-next-2').addEventListener('click', () => {
+      if (validate2()) { populateReview(); goTo(2); }
+    });
+    document.getElementById('b-back-3').addEventListener('click', () => goTo(1));
+
+    // Visit type toggle
+    document.querySelectorAll('.vt-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.vt-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+
+    // Inputs clear error on change
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => el.classList.remove('error'));
+    });
+
+    // Set min date
+    const dateEl = document.getElementById('b-date');
+    dateEl.min = new Date().toISOString().split('T')[0];
+
+    // Submit
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const consent = document.getElementById('b-consent');
+      if (!consent.checked) {
+        consent.closest('.form-group').style.outline = '2px solid var(--clr-error)';
+        consent.closest('.form-group').style.borderRadius = '8px';
+        return;
+      }
+      const btn = document.getElementById('b-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      setTimeout(() => {
+        form.hidden = true;
+        document.getElementById('wizard-steps').hidden = true;
+        document.querySelector('.wizard-top').hidden = true;
+        successEl.hidden = false;
+      }, 1200);
+    });
+
+    document.getElementById('b-book-another').addEventListener('click', () => {
+      form.reset();
+      form.hidden = false;
+      document.getElementById('wizard-steps').hidden = false;
+      document.querySelector('.wizard-top').hidden = false;
+      successEl.hidden = true;
+      const btn = document.getElementById('b-submit');
+      btn.textContent = '✓ Confirm Appointment';
+      btn.disabled = false;
+      cur = 0;
+      steps.forEach(s => s.classList.remove('active'));
+      wsSteps.forEach(s => { s.classList.remove('active','done'); });
+      wsLines.forEach(l => l.classList.remove('done'));
+      steps[0].classList.add('active');
+      wsSteps[0].classList.add('active');
+    });
+  })();
+  </script>
+</body>
+</html>

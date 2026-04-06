@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read what patients are saying about Clinic — 4.9/5.0 average from 2,400+ verified reviews." />
+  <title>Patient Reviews | Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a><a href="about.html" class="nav-link">About</a><a href="services.html" class="nav-link">Services</a><a href="doctors.html" class="nav-link">Doctors</a><a href="testimonials.html" class="nav-link active">Reviews</a><a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="services.html" class="mobile-link">Services</a><a href="doctors.html" class="mobile-link">Doctors</a><a href="testimonials.html" class="mobile-link">Reviews</a><a href="contact.html" class="mobile-link">Contact</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:16px">Book Appointment</a>
+  </div>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" style="--page-hero-color:#7c3aed">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Patient Reviews</span></nav>
+        <h1>What Our Patients Say</h1>
+        <p>Real stories from real patients. We're proud of the trust our community places in us every day.</p>
+      </div>
+    </section>
+
+    <!-- RATING OVERVIEW -->
+    <section class="section rating-overview-section">
+      <div class="container">
+        <div class="rating-overview-grid reveal">
+          <div class="rating-big-number">
+            <span class="rating-score">4.9</span>
+            <div class="rating-stars-large">★★★★★</div>
+            <p>Overall Rating</p>
+            <span class="rating-count">Based on 2,400+ reviews</span>
+          </div>
+          <div class="rating-breakdown">
+            <div class="rating-bar-row"><span>5 ★</span><div class="rating-bar"><div class="rating-fill" style="width:87%"></div></div><span class="rating-pct">87%</span></div>
+            <div class="rating-bar-row"><span>4 ★</span><div class="rating-bar"><div class="rating-fill" style="width:10%"></div></div><span class="rating-pct">10%</span></div>
+            <div class="rating-bar-row"><span>3 ★</span><div class="rating-bar"><div class="rating-fill" style="width:2%"></div></div><span class="rating-pct">2%</span></div>
+            <div class="rating-bar-row"><span>2 ★</span><div class="rating-bar"><div class="rating-fill" style="width:1%"></div></div><span class="rating-pct">1%</span></div>
+            <div class="rating-bar-row"><span>1 ★</span><div class="rating-bar"><div class="rating-fill" style="width:0%"></div></div><span class="rating-pct">0%</span></div>
+          </div>
+          <div class="rating-categories">
+            <div class="rating-cat"><strong>Communication</strong><div class="cat-stars">★★★★★</div><span>4.9/5</span></div>
+            <div class="rating-cat"><strong>Professionalism</strong><div class="cat-stars">★★★★★</div><span>5.0/5</span></div>
+            <div class="rating-cat"><strong>Wait Time</strong><div class="cat-stars">★★★★☆</div><span>4.7/5</span></div>
+            <div class="rating-cat"><strong>Facility</strong><div class="cat-stars">★★★★★</div><span>4.9/5</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS GRID -->
+    <section class="section" style="background:var(--clr-bg-soft)">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">Verified Reviews</span><h2 class="section-title">Patient Testimonials</h2></div>
+
+        <!-- FILTER TABS -->
+        <div class="reviews-filter reveal" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem">
+          <button class="filter-pill active" data-review-filter="all">All Reviews</button>
+          <button class="filter-pill" data-review-filter="family">Family Medicine</button>
+          <button class="filter-pill" data-review-filter="cardiology">Cardiology</button>
+          <button class="filter-pill" data-review-filter="dermatology">Dermatology</button>
+          <button class="filter-pill" data-review-filter="paediatrics">Paediatrics</button>
+          <button class="filter-pill" data-review-filter="mental">Mental Wellness</button>
+          <button class="filter-pill" data-review-filter="orthopaedics">Orthopaedics</button>
+        </div>
+
+        <div class="reviews-masonry" id="reviews-masonry">
+
+          <blockquote class="review-card reveal" data-specialty="family">
+            <div class="review-header"><div class="review-avatar" style="background:#d4efe8;color:#1a6b5a">JR</div><div><strong>Jennifer R.</strong><span>Family Medicine · Patient since 2016</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"Dr. Mitchell has been my family doctor for 8 years and I cannot say enough good things. She's always incredibly thorough, kind, and genuinely listens to every concern — no matter how small. The new online booking system is a total game-changer. Highly, highly recommend."</p>
+            <div class="review-doctor-badge">Treated by Dr. Mitchell</div>
+          </blockquote>
+
+          <blockquote class="review-card featured reveal reveal-delay-1" data-specialty="cardiology">
+            <div class="review-header"><div class="review-avatar" style="background:#fde8d4;color:#b5481a">MK</div><div><strong>Michael K.</strong><span>Cardiology · New Patient</span></div><div class="review-stars" style="color:#fde68a">★★★★★</div></div>
+            <p>"After years of unresolved heart symptoms that other doctors dismissed, Dr. Chen identified the root cause within two visits. He put me on the right treatment plan and within three months, I feel like a completely new person. His depth of knowledge and patience in explaining everything was extraordinary. Life-changing care."</p>
+            <div class="review-doctor-badge" style="background:rgba(255,255,255,0.2)">Treated by Dr. Chen</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal reveal-delay-2" data-specialty="mental">
+            <div class="review-header"><div class="review-avatar" style="background:#e8d4fd;color:#6b4fbb">AT</div><div><strong>Aisha T.</strong><span>Mental Wellness · Regular Patient</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"The mental wellness team here has truly changed my life. Dr. Torres is compassionate, non-judgmental, and incredibly insightful. For the first time in years, I feel like I have the tools to manage my anxiety. This is what healthcare should feel like — always."</p>
+            <div class="review-doctor-badge">Treated by Dr. Torres</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-specialty="dermatology">
+            <div class="review-header"><div class="review-avatar" style="background:#d4e8fd;color:#1a5ab5">LP</div><div><strong>Lucas P.</strong><span>Dermatology · Patient since 2022</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"Dr. Vance cleared a persistent skin condition that three other dermatologists couldn't fix in five years. Her expertise is genuinely next level, and her warm, reassuring manner made the whole process so much easier. 10/10 would recommend to anyone."</p>
+            <div class="review-doctor-badge">Treated by Dr. Vance</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-specialty="paediatrics">
+            <div class="review-header"><div class="review-avatar" style="background:#d4f5e8;color:#1a6b5a">SL</div><div><strong>Sarah &amp; Tom L.</strong><span>Paediatrics · Parents</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"Dr. Okafor is absolutely wonderful with our two children (ages 3 and 7). He has an amazing ability to put them at ease — even our shy 3-year-old loves her check-ups now! The clinic is clean, welcoming, and wait times are always minimal. We couldn't be happier."</p>
+            <div class="review-doctor-badge">Treated by Dr. Okafor</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal reveal-delay-1" data-specialty="orthopaedics">
+            <div class="review-header"><div class="review-avatar" style="background:#fde8d4;color:#b5891a">RN</div><div><strong>Rafael N.</strong><span>Orthopaedics · Post-Surgery</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"I had ACL surgery with Dr. Sharma and the entire experience — from consultation to recovery — was flawless. She explained every step clearly, set realistic expectations, and her post-operative care was excellent. I was back on the field 7 months earlier than I expected. Truly elite-level care."</p>
+            <div class="review-doctor-badge">Treated by Dr. Sharma</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-specialty="family">
+            <div class="review-header"><div class="review-avatar" style="background:#d4efe8;color:#1a6b5a">KW</div><div><strong>Karen W.</strong><span>Family Medicine · Patient since 2020</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"The entire staff at Clinic is warm, professional, and efficient. I never feel rushed during appointments. Dr. Mitchell takes the time to really understand my health picture as a whole, not just the immediate complaint. It's the kind of healthcare relationship you hope to find but rarely do."</p>
+            <div class="review-doctor-badge">Treated by Dr. Mitchell</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal reveal-delay-2" data-specialty="cardiology">
+            <div class="review-header"><div class="review-avatar" style="background:#fde8d4;color:#b5481a">DM</div><div><strong>Diane M.</strong><span>Cardiology · Annual Checkup</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"I've been seeing Dr. Chen for my annual heart health checkups for four years. He's incredibly knowledgeable and always takes the time to explain results in plain language. The cardiac lab is state-of-the-art and I always get results the same day. Couldn't ask for better."</p>
+            <div class="review-doctor-badge">Treated by Dr. Chen</div>
+          </blockquote>
+
+          <blockquote class="review-card reveal" data-specialty="mental">
+            <div class="review-header"><div class="review-avatar" style="background:#e8d4fd;color:#6b4fbb">JB</div><div><strong>Jamie B.</strong><span>Mental Wellness · New Patient</span></div><div class="review-stars">★★★★★</div></div>
+            <p>"Starting therapy felt daunting, but Dr. Torres made me feel completely safe from session one. He's warm, thoughtful, and deeply skilled. After 6 months of CBT, I have tools I use every day. I only wish I had started sooner. Thank you, Clinic."</p>
+            <div class="review-doctor-badge">Treated by Dr. Torres</div>
+          </blockquote>
+
+        </div>
+
+        <div class="section-cta reveal" style="margin-top:3rem">
+          <a href="booking.html" class="btn btn-primary btn-lg">Book Your Appointment Today</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner section">
+      <div class="container cta-banner-inner reveal">
+        <div class="cta-banner-text"><h2>Join 10,000+ Happy Patients</h2><p>Experience the same quality care that has earned us 4.9 stars — book your appointment today.</p></div>
+        <div class="cta-banner-actions"><a href="booking.html" class="btn btn-white btn-lg">Book Now</a><a href="contact.html" class="btn btn-outline-white btn-lg">Contact Us</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a><p>Compassionate, expert healthcare since 2009.</p><div class="footer-social"><a href="#" aria-label="Facebook" class="social-link">f</a><a href="#" aria-label="Instagram" class="social-link">in</a><a href="#" aria-label="LinkedIn" class="social-link">li</a></div></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="doctors.html">Our Doctors</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Services</h4><a href="services.html#family">Family Medicine</a><a href="services.html#cardiology">Cardiology</a><a href="services.html#dermatology">Dermatology</a><a href="services.html#paediatrics">Paediatrics</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Notice</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Clinic. All rights reserved. This is a demo website.</p></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <script src="script.js"></script>
+</body>
+</html>

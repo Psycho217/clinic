@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet the expert physicians at Clinic — board-certified specialists dedicated to delivering compassionate, high-quality care." />
+  <title>Our Doctors | Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a><a href="about.html" class="nav-link">About</a><a href="services.html" class="nav-link">Services</a><a href="doctors.html" class="nav-link active">Doctors</a><a href="testimonials.html" class="nav-link">Reviews</a><a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="services.html" class="mobile-link">Services</a><a href="doctors.html" class="mobile-link">Doctors</a><a href="testimonials.html" class="mobile-link">Reviews</a><a href="contact.html" class="mobile-link">Contact</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:16px">Book Appointment</a>
+  </div>
+
+  <main>
+
+    <section class="page-hero" style="--page-hero-color:#1a5ab5">
+      <div class="page-hero-overlay"></div>
+      <div class="container page-hero-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Our Doctors</span></nav>
+        <h1>Meet Our Expert Physicians</h1>
+        <p>Compassionate, board-certified specialists dedicated to delivering world-class care with a human touch.</p>
+      </div>
+    </section>
+
+    <!-- SPECIALTY FILTER -->
+    <section class="services-filter-bar sticky-filter">
+      <div class="container filter-inner">
+        <button class="filter-tab active" data-filter="all">All Doctors</button>
+        <button class="filter-tab" data-filter="family">Family Medicine</button>
+        <button class="filter-tab" data-filter="cardiology">Cardiology</button>
+        <button class="filter-tab" data-filter="dermatology">Dermatology</button>
+        <button class="filter-tab" data-filter="paediatrics">Paediatrics</button>
+        <button class="filter-tab" data-filter="orthopaedics">Orthopaedics</button>
+        <button class="filter-tab" data-filter="mental">Mental Wellness</button>
+      </div>
+    </section>
+
+    <!-- FEATURED DOCTORS -->
+    <section class="section" style="background:var(--clr-bg-soft)">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Our Specialists</span>
+          <h2 class="section-title">The People Behind Your Care</h2>
+          <p class="section-subtitle">Every physician on our team is board-certified, continuously trained, and united by one goal: your health.</p>
+        </div>
+
+        <div class="doctors-full-grid" id="doctors-grid">
+
+          <!-- DR. SARAH MITCHELL -->
+          <article class="doctor-full-card reveal" data-specialty="family">
+            <div class="dfc-img-wrap"><img src="images/doctor-1.png" alt="Dr. Sarah Mitchell" class="dfc-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. Sarah Mitchell, MD</h3><span class="dfc-specialty">Chief of Family Medicine</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.9</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>Harvard Medical School, MD</span></div>
+                <div class="cred-item"><span class="cred-label">Residency</span><span>Massachusetts General Hospital</span></div>
+                <div class="cred-item"><span class="cred-label">Board Cert.</span><span>American Board of Family Medicine</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>20+ years in clinical practice</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Mitchell is the founder and visionary behind Clinic. With two decades of experience in family and preventive medicine, she is known for her warm bedside manner, meticulous attention to detail, and genuine investment in each patient's long-term well-being. She has published research in the New England Journal of Medicine and is a sought-after speaker on preventive health.</p>
+              <div class="dfc-tags"><span class="tag">Family Medicine</span><span class="tag">Preventive Care</span><span class="tag">Paediatrics</span><span class="tag">Women's Health</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon, Wed, Fri – 8AM to 5PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Mitchell</a>
+            </div>
+          </article>
+
+          <!-- DR. DAVID CHEN -->
+          <article class="doctor-full-card reveal" data-specialty="cardiology">
+            <div class="dfc-img-wrap"><img src="images/doctor-2.png" alt="Dr. David Chen" class="dfc-img" loading="lazy" /><div class="doctor-availability" style="background:rgba(234,179,8,0.9)">Next: Tomorrow</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. David Chen, MD, FACC</h3><span class="dfc-specialty">Senior Cardiologist &amp; Director of Cardiology</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.8</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>Stanford University School of Medicine</span></div>
+                <div class="cred-item"><span class="cred-label">Fellowship</span><span>Johns Hopkins Hospital, Interventional Cardiology</span></div>
+                <div class="cred-item"><span class="cred-label">Board Cert.</span><span>American Board of Internal Medicine (Cardiology)</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>25+ years | 5,000+ procedures</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Chen is an internationally recognized interventional cardiologist whose career spans three continents. He completed his fellowship at Johns Hopkins and served as Associate Director of Cardiology at UCSF before joining Clinic. He is a Fellow of the American College of Cardiology (FACC) and has authored over 40 peer-reviewed publications on coronary artery disease and heart failure.</p>
+              <div class="dfc-tags"><span class="tag">Cardiology</span><span class="tag">Interventional</span><span class="tag">Hypertension</span><span class="tag">Heart Failure</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Tue, Thu – 8AM to 4PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Chen</a>
+            </div>
+          </article>
+
+          <!-- DR. ELENA VANCE -->
+          <article class="doctor-full-card reveal" data-specialty="dermatology">
+            <div class="dfc-img-wrap"><img src="images/doctor-3.png" alt="Dr. Elena Vance" class="dfc-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. Elena Vance, MD, FAAD</h3><span class="dfc-specialty">Head of Dermatology</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>5.0</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>University of Pennsylvania School of Medicine</span></div>
+                <div class="cred-item"><span class="cred-label">Residency</span><span>NYU Langone, Dermatology</span></div>
+                <div class="cred-item"><span class="cred-label">Board Cert.</span><span>American Board of Dermatology (FAAD)</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>10+ years, dual medical &amp; cosmetic board cert.</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Vance is a rising star in the world of dermatology, bringing dual expertise in both medical and cosmetic skin care. A Fellow of the American Academy of Dermatology (FAAD), she is known for her precision, warmth, and commitment to personalised care. She has been featured in Dermatology Times and leads clinical trials in advanced skin cancer detection technology.</p>
+              <div class="dfc-tags"><span class="tag">Dermatology</span><span class="tag">Cosmetic</span><span class="tag">Skin Oncology</span><span class="tag">Laser Therapy</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat – 9AM to 6PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Vance</a>
+            </div>
+          </article>
+
+          <!-- DR. JAMES OKAFOR (Paediatrics - text only card) -->
+          <article class="doctor-full-card reveal" data-specialty="paediatrics">
+            <div class="dfc-img-wrap"><img src="images/doctor-4.png" alt="Dr. James Okafor" class="dfc-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. James Okafor, MD</h3><span class="dfc-specialty">Chief Paediatrician</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.9</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>Yale School of Medicine</span></div>
+                <div class="cred-item"><span class="cred-label">Residency</span><span>Children's Hospital of Philadelphia</span></div>
+                <div class="cred-item"><span class="cred-label">Board Cert.</span><span>American Board of Paediatrics</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>18+ years in paediatric medicine</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Okafor is beloved by children and parents alike for his patient, playful approach and his skill at putting even the most anxious kids at ease. Trained at Yale and Children's Hospital of Philadelphia, he brings world-class paediatric expertise to every well-child visit, vaccination, and developmental milestone check.</p>
+              <div class="dfc-tags"><span class="tag">Paediatrics</span><span class="tag">Newborns</span><span class="tag">Adolescent Health</span><span class="tag">Immunisation</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Sat – 8AM to 5PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Okafor</a>
+            </div>
+          </article>
+
+          <!-- DR. PRIYA SHARMA (Orthopaedics) -->
+          <article class="doctor-full-card reveal" data-specialty="orthopaedics">
+            <div class="dfc-img-wrap"><img src="images/doctor-5.png" alt="Dr. Priya Sharma" class="dfc-img" loading="lazy" /><div class="doctor-availability" style="background:rgba(234,179,8,0.9)">Next: Thursday</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. Priya Sharma, MD, MS</h3><span class="dfc-specialty">Orthopaedic Surgeon &amp; Sports Medicine</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.8</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>Columbia University College of P&S</span></div>
+                <div class="cred-item"><span class="cred-label">Fellowship</span><span>Hospital for Special Surgery, Sports Medicine</span></div>
+                <div class="cred-item"><span class="cred-label">Board Cert.</span><span>American Board of Orthopaedic Surgery</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>12+ years | 3,000+ procedures</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Sharma is a fellowship-trained orthopaedic surgeon specializing in minimally invasive joint procedures and sports medicine. A former collegiate athlete herself, she brings personal perspective and clinical excellence to every patient's recovery journey. She serves as team physician for two professional sports organizations in the city.</p>
+              <div class="dfc-tags"><span class="tag">Orthopaedics</span><span class="tag">Sports Medicine</span><span class="tag">Joint Replacement</span><span class="tag">Spine Care</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon, Tue, Thu – 8AM to 5PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Sharma</a>
+            </div>
+          </article>
+
+          <!-- DR. MICHAEL TORRES (Mental Wellness) -->
+          <article class="doctor-full-card reveal" data-specialty="mental">
+            <div class="dfc-img-wrap"><img src="images/doctor-6.png" alt="Dr. Michael Torres" class="dfc-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="dfc-body">
+              <div class="dfc-header">
+                <div><h3 class="dfc-name">Dr. Michael Torres, PsyD</h3><span class="dfc-specialty">Director of Mental Wellness</span></div>
+                <div class="dfc-rating-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>5.0</span></div>
+              </div>
+              <div class="dfc-creds">
+                <div class="cred-item"><span class="cred-label">Education</span><span>Pepperdine University, PsyD Clinical Psychology</span></div>
+                <div class="cred-item"><span class="cred-label">Postdoctoral</span><span>UCLA Semel Institute for Neuroscience</span></div>
+                <div class="cred-item"><span class="cred-label">License</span><span>California Licensed Psychologist #PSY29084</span></div>
+                <div class="cred-item"><span class="cred-label">Experience</span><span>14+ years in clinical psychology</span></div>
+              </div>
+              <p class="dfc-bio">Dr. Torres is a clinical psychologist whose warmth, insight, and evidence-based approach have made him one of the clinic's most trusted practitioners. He specializes in CBT, trauma-informed therapy, and mindfulness-based stress reduction. He is a published author on the intersection of chronic illness and mental health, and he leads our integrated care initiative bridging physical and psychological well-being.</p>
+              <div class="dfc-tags"><span class="tag">Clinical Psychology</span><span class="tag">CBT</span><span class="tag">Anxiety & Depression</span><span class="tag">Trauma-Informed</span></div>
+              <div class="dfc-meta">
+                <span class="dfc-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Mon–Fri – 8AM to 8PM</span>
+                <span class="dfc-meta-item"><span style="color:#16a34a;font-weight:700">●</span> Accepting new patients</span>
+              </div>
+              <a href="booking.html" class="btn btn-primary" style="margin-top:1rem">Book with Dr. Torres</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner section">
+      <div class="container cta-banner-inner reveal">
+        <div class="cta-banner-text"><h2>Find the Right Doctor for You</h2><p>Not sure where to start? Our care coordinators will match you with the perfect specialist.</p></div>
+        <div class="cta-banner-actions"><a href="booking.html" class="btn btn-white btn-lg">Book an Appointment</a><a href="contact.html" class="btn btn-outline-white btn-lg">Ask a Question</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a><p>Compassionate, expert healthcare since 2009.</p><div class="footer-social"><a href="#" aria-label="Facebook" class="social-link">f</a><a href="#" aria-label="Instagram" class="social-link">in</a><a href="#" aria-label="LinkedIn" class="social-link">li</a></div></div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="doctors.html">Our Doctors</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Services</h4><a href="services.html#family">Family Medicine</a><a href="services.html#cardiology">Cardiology</a><a href="services.html#dermatology">Dermatology</a><a href="services.html#paediatrics">Paediatrics</a><a href="services.html#orthopaedics">Orthopaedics</a><a href="services.html#mental">Mental Wellness</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Notice</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Clinic. All rights reserved. This is a demo website.</p></div>
+  </footer>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <script src="script.js"></script>
+</body>
+</html>

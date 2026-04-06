@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clinic – compassionate, expert medical care. Book your appointment online today." />
+  <title>Clinic | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" id="logo-link">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="logo-text"><strong>Clinic</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctors.html" class="nav-link">Doctors</a>
+        <a href="testimonials.html" class="nav-link">Reviews</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <a href="booking.html" class="btn btn-primary nav-cta" id="nav-book-btn">Book Appointment</a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="about.html" class="mobile-link">About</a>
+    <a href="services.html" class="mobile-link">Services</a>
+    <a href="doctors.html" class="mobile-link">Doctors</a>
+    <a href="testimonials.html" class="mobile-link">Reviews</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+    <a href="booking.html" class="btn btn-primary" style="margin-top:16px">Book Appointment</a>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <img src="images/hero.png" alt="Modern clinic reception" class="hero-bg" />
+      <div class="container hero-content">
+        <span class="hero-badge">✦ Trusted by 10,000+ Patients</span>
+        <h1 class="hero-title">Expert Care,<br /><em>Compassionate Touch</em></h1>
+        <p class="hero-subtitle">Your health deserves the best. Our board-certified physicians deliver personalized, evidence-based care in a calm, welcoming environment.</p>
+        <div class="hero-actions">
+          <a href="booking.html" class="btn btn-primary btn-lg" id="hero-book-btn">Book an Appointment</a>
+          <a href="services.html" class="btn btn-outline btn-lg hero-outline-btn" id="hero-services-btn">Explore Services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Years of Care</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Specialists</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Patient Satisfaction</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">10k+</span><span class="stat-label">Patients Served</span></div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" aria-label="Accreditations">
+      <div class="container trust-inner">
+        <p class="trust-label">Accredited &amp; Recognized By</p>
+        <div class="trust-logos">
+          <span class="trust-logo-item">🏥 Joint Commission</span>
+          <span class="trust-logo-item">🩺 AMA Certified</span>
+          <span class="trust-logo-item">⭐ Top Doctors 2024</span>
+          <span class="trust-logo-item">🌿 Patient-First Award</span>
+          <span class="trust-logo-item">🔬 Research Excellence</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES TEASER -->
+    <section class="services section" id="services-home">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What We Offer</span>
+          <h2 class="section-title">Comprehensive Medical Services</h2>
+          <p class="section-subtitle">From preventive care to specialized treatment — a full spectrum of health services under one roof.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon-wrap" style="--icon-color:#1a6b5a">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="service-name">Family Medicine</h3>
+            <p class="service-desc">Comprehensive primary care for every member of your family — from newborns to seniors.</p>
+            <a href="services.html#family" class="service-link">Learn more →</a>
+          </article>
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon-wrap" style="--icon-color:#b5481a">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="service-name">Cardiology</h3>
+            <p class="service-desc">Advanced heart health diagnostics and personalized care plans — protecting your vital organ.</p>
+            <a href="services.html#cardiology" class="service-link">Learn more →</a>
+          </article>
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon-wrap" style="--icon-color:#6b4fbb">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3 class="service-name">Dermatology</h3>
+            <p class="service-desc">Expert skin care for medical and aesthetic conditions — healthy skin, healthy life.</p>
+            <a href="services.html#dermatology" class="service-link">Learn more →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-icon-wrap" style="--icon-color:#1a5ab5">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+            </div>
+            <h3 class="service-name">Paediatrics</h3>
+            <p class="service-desc">Gentle, child-friendly care from infancy through adolescence.</p>
+            <a href="services.html#paediatrics" class="service-link">Learn more →</a>
+          </article>
+          <article class="service-card reveal reveal-delay-1">
+            <div class="service-icon-wrap" style="--icon-color:#b5891a">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3 class="service-name">Orthopaedics</h3>
+            <p class="service-desc">From sports injuries to joint replacement — move freely and live without pain.</p>
+            <a href="services.html#orthopaedics" class="service-link">Learn more →</a>
+          </article>
+          <article class="service-card reveal reveal-delay-2">
+            <div class="service-icon-wrap" style="--icon-color:#1a7ab5">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3 class="service-name">Mental Wellness</h3>
+            <p class="service-desc">Confidential, compassionate mental health support for a balanced, fulfilling life.</p>
+            <a href="services.html#mental" class="service-link">Learn more →</a>
+          </article>
+        </div>
+        <div class="section-cta reveal">
+          <a href="services.html" class="btn btn-primary">View All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us section" id="why-us">
+      <div class="container why-inner">
+        <div class="why-text reveal">
+          <span class="section-tag">Why Choose Us</span>
+          <h2 class="section-title">Healthcare That Puts <em>You First</em></h2>
+          <p class="section-subtitle">We believe in a patient-centred approach — listening carefully, explaining clearly, and treating with genuine empathy.</p>
+          <div class="why-features">
+            <div class="why-feature"><div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Same-Day Appointments</strong><p>Get seen quickly — we offer same-day and next-day slots for urgent needs.</p></div></div>
+            <div class="why-feature"><div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Board-Certified Specialists</strong><p>Every physician is rigorously credentialed and continuously trained.</p></div></div>
+            <div class="why-feature"><div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Transparent Pricing</strong><p>No hidden fees. We accept most insurance plans and offer flexible payment options.</p></div></div>
+            <div class="why-feature"><div class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><strong>Digital Health Records</strong><p>Access your health history, test results, and prescriptions anytime.</p></div></div>
+          </div>
+          <a href="about.html" class="btn btn-primary">Learn About Us</a>
+        </div>
+        <div class="why-visual reveal reveal-delay-2">
+          <div class="why-card-float">
+            <div class="why-card"><div class="why-card-stars">★★★★★</div><p>"Best clinic I've ever visited. Caring staff and very thorough doctors."</p><span>— Sarah M., Patient</span></div>
+            <div class="why-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a6b5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>JCI Accredited</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTORS TEASER -->
+    <section class="doctors section" id="doctors-home">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Meet the Team</span>
+          <h2 class="section-title">Our Expert Physicians</h2>
+          <p class="section-subtitle">Compassionate, highly-trained specialists dedicated to your health and well-being.</p>
+        </div>
+        <div class="doctors-grid">
+          <article class="doctor-card reveal">
+            <div class="doctor-img-wrap"><img src="images/doctor-1.png" alt="Dr. Sarah Mitchell" class="doctor-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="doctor-info">
+              <h3 class="doctor-name">Dr. Sarah Mitchell, MD</h3>
+              <span class="doctor-specialty">Chief of Family Medicine</span>
+              <div class="doctor-meta"><span class="doctor-exp">20 yrs exp.</span><span class="doctor-dot"></span><div class="doctor-rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.9</span></div></div>
+              <p class="doctor-bio">Dr. Mitchell brings 20 years of family medicine expertise. Harvard Medical School alumna specialising in preventive care.</p>
+              <div class="doctor-tags"><span class="tag">Family Care</span><span class="tag">Preventive</span><span class="tag">Paediatrics</span></div>
+              <a href="booking.html" class="btn btn-outline btn-sm doctor-book-btn">Book Appointment</a>
+            </div>
+          </article>
+          <article class="doctor-card reveal reveal-delay-1">
+            <div class="doctor-img-wrap"><img src="images/doctor-2.png" alt="Dr. David Chen" class="doctor-img" loading="lazy" /><div class="doctor-availability">Next: Tomorrow</div></div>
+            <div class="doctor-info">
+              <h3 class="doctor-name">Dr. David Chen, MD</h3>
+              <span class="doctor-specialty">Senior Cardiologist</span>
+              <div class="doctor-meta"><span class="doctor-exp">25 yrs exp.</span><span class="doctor-dot"></span><div class="doctor-rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4.8</span></div></div>
+              <p class="doctor-bio">Leading interventional cardiologist with fellowship training at Johns Hopkins. Specialises in cardiac diagnostics.</p>
+              <div class="doctor-tags"><span class="tag">Cardiology</span><span class="tag">Diagnostics</span><span class="tag">Hypertension</span></div>
+              <a href="booking.html" class="btn btn-outline btn-sm doctor-book-btn">Book Appointment</a>
+            </div>
+          </article>
+          <article class="doctor-card reveal reveal-delay-2">
+            <div class="doctor-img-wrap"><img src="images/doctor-3.png" alt="Dr. Elena Vance" class="doctor-img" loading="lazy" /><div class="doctor-availability">Available Today</div></div>
+            <div class="doctor-info">
+              <h3 class="doctor-name">Dr. Elena Vance, MD</h3>
+              <span class="doctor-specialty">Dermatology Specialist</span>
+              <div class="doctor-meta"><span class="doctor-exp">10 yrs exp.</span><span class="doctor-dot"></span><div class="doctor-rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>5.0</span></div></div>
+              <p class="doctor-bio">Board-certified dermatologist with dual expertise in medical and cosmetic dermatology.</p>
+              <div class="doctor-tags"><span class="tag">Skin Care</span><span class="tag">Cosmetic</span><span class="tag">Oncology</span></div>
+              <a href="booking.html" class="btn btn-outline btn-sm doctor-book-btn">Book Appointment</a>
+            </div>
+          </article>
+        </div>
+        <div class="section-cta reveal">
+          <a href="doctors.html" class="btn btn-primary">Meet All Doctors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS TEASER -->
+    <section class="testimonials section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Patient Stories</span>
+          <h2 class="section-title">What Our Patients Say</h2>
+          <p class="section-subtitle">Real experiences from the people who trust us with their health every day.</p>
+        </div>
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card reveal">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"Dr. Mitchell has been my family doctor for 8 years. She's always thorough, kind, and genuinely listens. The new online booking is a game-changer!"</p>
+            <footer class="testimonial-author"><div class="author-avatar" style="background:#d4efe8">JR</div><div><strong>Jennifer R.</strong><span>Patient since 2016</span></div></footer>
+          </blockquote>
+          <blockquote class="testimonial-card featured reveal reveal-delay-1">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"After years of unresolved heart symptoms, Dr. Chen diagnosed my condition within two visits. I feel like a new person. I can't recommend this clinic enough."</p>
+            <footer class="testimonial-author"><div class="author-avatar" style="background:#fde8d4">MK</div><div><strong>Michael K.</strong><span>Cardiology Patient</span></div></footer>
+          </blockquote>
+          <blockquote class="testimonial-card reveal reveal-delay-2">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The mental wellness team here has truly changed my life. Compassionate, non-judgmental, and incredibly professional."</p>
+            <footer class="testimonial-author"><div class="author-avatar" style="background:#e8d4fd">AT</div><div><strong>Aisha T.</strong><span>Mental Wellness Patient</span></div></footer>
+          </blockquote>
+        </div>
+        <div class="testimonials-footer reveal">
+          <span class="avg-rating">⭐ 4.9 / 5.0</span>
+          <span class="review-count">Based on 2,400+ verified reviews</span>
+        </div>
+        <div class="section-cta reveal">
+          <a href="testimonials.html" class="btn btn-outline">Read All Reviews</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING CTA BANNER -->
+    <section class="cta-banner section">
+      <div class="container cta-banner-inner reveal">
+        <div class="cta-banner-text">
+          <h2>Ready to Take the First Step?</h2>
+          <p>Book your appointment online in under 2 minutes — we'll confirm within 2 hours.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href="booking.html" class="btn btn-white btn-lg">Book an Appointment</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-icon"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a6b5a"/><path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><span class="logo-text"><strong>Clinic</strong></span></a>
+        <p>Compassionate, expert healthcare for you and your family. Serving the community since 2009.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook" class="social-link">f</a>
+          <a href="#" aria-label="Instagram" class="social-link">in</a>
+          <a href="#" aria-label="LinkedIn" class="social-link">li</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="doctors.html">Our Doctors</a><a href="testimonials.html">Reviews</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Services</h4><a href="services.html#family">Family Medicine</a><a href="services.html#cardiology">Cardiology</a><a href="services.html#dermatology">Dermatology</a><a href="services.html#paediatrics">Paediatrics</a><a href="services.html#orthopaedics">Orthopaedics</a><a href="services.html#mental">Mental Wellness</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">HIPAA Notice</a><a href="#">Accessibility</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Clinic. All rights reserved. This is a demo website.</p></div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
